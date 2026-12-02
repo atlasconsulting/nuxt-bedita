@@ -81,9 +81,9 @@ export const apiProxyRequest = async (event: H3Event) => {
   if (event.method !== 'GET') {
     const body = event.method === 'POST' && event.path.includes('/upload/') ? await readRawBody(event, false) : await readBody(event);
     options.data = body;
+    // no Content-Length: a parsed JSON body is serialized again and its length can change
     options.headers = {
       'Content-Type': getHeader(event, 'Content-Type'),
-      'Content-Length': getHeader(event, 'Content-Length'),
     };
   }
 
