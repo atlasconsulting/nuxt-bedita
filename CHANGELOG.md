@@ -1,6 +1,18 @@
 # Changelog
 
 
+## v1.2.2
+
+[compare changes](https://github.com/atlasconsulting/nuxt-bedita/compare/v1.2.1...v1.2.2)
+
+### 🩹 Fixes
+
+- **proxy:** Stop forwarding client Content-Length ([#66](https://github.com/atlasconsulting/nuxt-bedita/pull/66))
+
+### ❤️ Contributors
+
+- Xho ([@xho](https://github.com/xho))
+
 ## v1.2.1
 
 [compare changes](https://github.com/atlasconsulting/nuxt-bedita/compare/v1.2.0...v1.2.1)
