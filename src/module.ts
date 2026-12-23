@@ -119,6 +119,10 @@ export default defineNuxtModule<BeditaModuleOptions>({
         name: 'handleBeditaApiError',
       },
       {
+        from: resolver.resolve('./runtime/server/utils/bedita-api-client'),
+        name: 'getProjectConfig',
+      },
+      {
         from: resolver.resolve('./runtime/server/utils/recaptcha'),
         name: 'recaptchaVerifyToken',
       },
