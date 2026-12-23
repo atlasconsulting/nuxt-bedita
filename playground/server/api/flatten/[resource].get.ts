@@ -1,3 +1,5 @@
+import { MapIncludedInterceptor } from '@atlasconsulting/nuxt-bedita/sdk/server';
+
 export default defineEventHandler(async (event) => {
   try {
     const resource = getRouterParam(event, 'resource');
@@ -5,7 +7,7 @@ export default defineEventHandler(async (event) => {
     // only this call will have flattened resources
     const result = await client.get(`/${resource}`, {
       interceptorOptions: {
-        MapIncludedInterceptor: { flatten: true },
+        [MapIncludedInterceptor.name]: { flatten: true },
       },
     });
 

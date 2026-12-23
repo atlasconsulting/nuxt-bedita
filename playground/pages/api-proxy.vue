@@ -41,7 +41,7 @@
 </template>
 
 <script setup lang="ts">
-import type { JsonApiResourceObject } from '@atlasconsulting/bedita-sdk';
+import type { JsonApiResourceObject } from '@atlasconsulting/nuxt-bedita/sdk';
 import type { ApiResponseBodyResource, ApiResponseBodyList } from '@atlasconsulting/nuxt-bedita';
 
 const title = ref('');
