@@ -253,11 +253,18 @@ export default defineNuxtModule<BeditaModuleOptions>({
         from: resolver.resolve('./runtime/server/utils/session'),
         name: 'getSessionConfig',
       },
+      // At the moment using beditaApiClient with Nuxt >= 4.7
+      // in SSR context (vue server-side rendering), for example in route middlewares, will throw
+      // "ReferenceError: require is not defined in ES module scope"
+      // In a next major version it could be removed from addImports
       {
         from: resolver.resolve('./runtime/server/utils/bedita-api-client'),
         name: 'beditaApiClient',
       },
     ]);
+
+    // warning about using beditaApiClient in SSR context with Nuxt >= 4.7
+    logger.warn('Avoid using beditaApiClient in SSR context with Nuxt >= 4.7. It may throw "ReferenceError: require is not defined in ES module scope".');
 
     /*
      *****************
