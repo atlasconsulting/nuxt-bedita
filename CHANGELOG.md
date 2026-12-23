@@ -1,6 +1,26 @@
 # Changelog
 
 
+## v1.3.0
+
+[compare changes](https://github.com/atlasconsulting/nuxt-bedita/compare/v1.2.2...v1.3.0)
+
+### 🚀 Enhancements
+
+- Improve export of `@atlasconsulting/bedita-sdk` stuff from module ([#67](https://github.com/atlasconsulting/nuxt-bedita/pull/67))
+
+### 🩹 Fixes
+
+- **module:** Add getProjectConfig to server imports ([f26750f](https://github.com/atlasconsulting/nuxt-bedita/commit/f26750f))
+
+### 📖 Documentation
+
+- Update README and AGENTS ([f1a0a4b](https://github.com/atlasconsulting/nuxt-bedita/commit/f1a0a4b))
+
+### ❤️ Contributors
+
+- Alberto Pagliarini ([@batopa](https://github.com/batopa))
+
 ## v1.2.2
 
 [compare changes](https://github.com/atlasconsulting/nuxt-bedita/compare/v1.2.1...v1.2.2)
