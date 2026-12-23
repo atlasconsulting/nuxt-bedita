@@ -9,7 +9,8 @@ const runtimeDir = fileURLToPath(new URL('../src/runtime', import.meta.url));
 const APP_DIRS = ['middleware', 'composables', 'states', 'utils'];
 
 // CommonJS dependencies: inlined in the Vue SSR bundle they need require(), missing since Nuxt 4.7
-const FORBIDDEN = /^(?:@atlasconsulting\/bedita-sdk|axios)(?:\/|$)/;
+// The SDK helpers are the exception: that file is an ES module without imports
+const FORBIDDEN = /^(?:@atlasconsulting\/bedita-sdk(?!\/dist\/api-helpers\.js$)|axios)(?:\/|$)/;
 
 // Value imports and re-exports; type-only ones are erased at build time
 const IMPORT_RE = /^[ \t]*(?:import|export)(?!\s+type\s)[^'";]*['"]([^'"]+)['"]/gm;
@@ -44,6 +45,7 @@ describe('app bundle', () => {
   const entries = APP_DIRS.flatMap(dir => readdirSync(join(runtimeDir, dir))
     .filter(file => file.endsWith('.ts') && !file.endsWith('.d.ts'))
     .map(file => join(runtimeDir, dir, file)));
+  entries.push(join(runtimeDir, 'sdk.ts'));
 
   it.each(entries.map(entry => [entry.replace(`${runtimeDir}/`, ''), entry]))('%s does not import the SDK or axios', (_, entry) => {
     expect(forbiddenImports(entry)).toEqual([]);

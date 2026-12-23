@@ -8,10 +8,12 @@ import {
   logger,
   addTypeTemplate,
   addImports,
+  addVitePlugin,
 } from '@nuxt/kit';
 import type { NitroEventHandler } from 'nitropack';
 import { defu } from 'defu';
 import type { BeditaModuleOptions, EndpointConf } from './runtime/types';
+import { serverSdkGuard } from './server-sdk-guard';
 
 export default defineNuxtModule<BeditaModuleOptions>({
   meta: {
@@ -99,6 +101,8 @@ export default defineNuxtModule<BeditaModuleOptions>({
       resolver.resolve('./runtime'),
       resolver.resolve('../node_modules/tslib'), // transpile tslib used by @atlasconsulting/bedita-sdk
     );
+
+    addVitePlugin(serverSdkGuard(resolver.resolve('./runtime/server/sdk')), { prepend: true });
 
     // default endpoints
     const endpoints: EndpointConf[] = options?.endpoints || ['auth', 'signup'];
@@ -249,11 +253,18 @@ export default defineNuxtModule<BeditaModuleOptions>({
         from: resolver.resolve('./runtime/server/utils/session'),
         name: 'getSessionConfig',
       },
+      // At the moment using beditaApiClient with Nuxt >= 4.7
+      // in SSR context (vue server-side rendering), for example in route middlewares, will throw
+      // "ReferenceError: require is not defined in ES module scope"
+      // In a next major version it could be removed from addImports
       {
         from: resolver.resolve('./runtime/server/utils/bedita-api-client'),
         name: 'beditaApiClient',
       },
     ]);
+
+    // warning about using beditaApiClient in SSR context with Nuxt >= 4.7
+    logger.warn('Avoid using beditaApiClient in SSR context with Nuxt >= 4.7. It may throw "ReferenceError: require is not defined in ES module scope".');
 
     /*
      *****************
@@ -264,9 +275,11 @@ export default defineNuxtModule<BeditaModuleOptions>({
       filename: 'types/nuxt-bedita.d.ts',
       getContents: () => [
         `declare module '@atlasconsulting/nuxt-bedita' {`,
+        // TypeScript skips absolute paths inside `declare module` unless `import()` loads them
         `  import('${resolver.resolve('./runtime/types')}')`,
+        `  import('${resolver.resolve('./runtime/sdk')}')`,
         `  export type { BeditaModuleOptions, UserAuth, UserDataStore, ApiResponseBodyResource, ApiResponseBodyList, SignupBeditaBody, FetchAuthUserOptions } from '${resolver.resolve('./runtime/types')}'`,
-        `  export * from '@atlasconsulting/bedita-sdk'`,
+        `  export type * from '${resolver.resolve('./runtime/sdk')}'`,
         `  export {}`,
         `}`,
       ].join('\n'),

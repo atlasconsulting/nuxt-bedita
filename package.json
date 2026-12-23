@@ -12,6 +12,14 @@
     ".": {
       "types": "./dist/types.d.mts",
       "import": "./dist/module.mjs"
+    },
+    "./sdk": {
+      "types": "./dist/runtime/sdk.d.ts",
+      "import": "./dist/runtime/sdk.js"
+    },
+    "./sdk/server": {
+      "types": "./dist/runtime/server/sdk.d.ts",
+      "import": "./dist/runtime/server/sdk.js"
     }
   },
   "main": "./dist/module.mjs",

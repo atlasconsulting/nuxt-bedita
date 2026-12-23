@@ -36,6 +36,7 @@ const result = await client.get(`/${resource}`, {
       <ul>
         <li v-for="obj, key in docs2" :key="key">
           <span>{{ obj?.title }}</span>
+          <pre>{{ expandJsonApiResource(obj).attributes }}</pre>
         </li>
       </ul>
       {{ error2 }}
@@ -53,7 +54,8 @@ const result = await client.get(`/${resource}`);</code></pre>
 </template>
 
 <script setup lang="ts">
-import type { ApiResponseBodyList, BEditaObject } from '@atlasconsulting/nuxt-bedita';
+import type { ApiResponseBodyList } from '@atlasconsulting/nuxt-bedita';
+import { expandJsonApiResource, type BEditaObject } from '@atlasconsulting/nuxt-bedita/sdk';
 
 type DocumentObj = BEditaObject<'documents'>;
 

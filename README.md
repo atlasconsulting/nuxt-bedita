@@ -84,13 +84,20 @@ See [documentation](https://atlasconsulting.github.io/nuxt-bedita).
 
 ### SDK re-export
 
-`@atlasconsulting/nuxt-bedita` re-exports everything from `@atlasconsulting/bedita-sdk`, so you can import SDK utilities directly from the Nuxt module package:
+You can use `@atlasconsulting/bedita-sdk` through this module, without adding it to your dependencies:
 
 ```ts
-import { BeditaClient } from '@atlasconsulting/nuxt-bedita'
+// types only, everywhere
+import type { JsonApiResourceObject } from '@atlasconsulting/nuxt-bedita'
+
+// types and helpers that are safe in the Vue app, on the server and in shared code
+import { flattenJsonApiResource } from '@atlasconsulting/nuxt-bedita/sdk'
+
+// the whole SDK, server code only
+import { BEditaApiClient } from '@atlasconsulting/nuxt-bedita/sdk/server'
 ```
 
-This allows using a single package import for both the Nuxt module and SDK symbols.
+Importing `@atlasconsulting/nuxt-bedita/sdk/server` in the Vue app stops the build with an error. See [documentation](https://atlasconsulting.github.io/nuxt-bedita/features/server-api#bedita-sdk) for more details.
 
 ## Development
 
