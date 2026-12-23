@@ -43,7 +43,9 @@ Adding things under `src/runtime/`:
 
 Runtime code imports Nuxt APIs from `#imports` and h3 functions from `h3`, and uses relative paths for module files.
 
-Code bundled into the Nuxt app (`middleware`, `composables`, `states`, `utils`) must not import `@atlasconsulting/bedita-sdk` or `axios` as values, not even through other files. They are CommonJS and break the Vue SSR bundle. Type-only imports are fine. `test/app-bundle.test.ts` enforces this.
+Code bundled into the Nuxt app (`middleware`, `composables`, `states`, `utils`, `sdk.ts`) must not import `@atlasconsulting/bedita-sdk` or `axios` as values, not even through other files. They are CommonJS and break the Vue SSR bundle. Type-only imports are fine, and so is `@atlasconsulting/bedita-sdk/dist/api-helpers.js`, which has no imports. `test/app-bundle.test.ts` enforces this.
+
+Consumer apps reach the SDK through two package subpaths: `/sdk` (`src/runtime/sdk.ts`, safe everywhere) and `/sdk/server` (`src/runtime/server/sdk.ts`, the whole SDK). `src/server-sdk-guard.ts` is a Vite plugin that stops the build if the Vue app imports the second. The package root exposes types only, because Nuxt forbids importing a module entry point at runtime. The playground maps the subpaths to the sources with aliases.
 
 ### Request flow
 

@@ -8,10 +8,12 @@ import {
   logger,
   addTypeTemplate,
   addImports,
+  addVitePlugin,
 } from '@nuxt/kit';
 import type { NitroEventHandler } from 'nitropack';
 import { defu } from 'defu';
 import type { BeditaModuleOptions, EndpointConf } from './runtime/types';
+import { serverSdkGuard } from './server-sdk-guard';
 
 export default defineNuxtModule<BeditaModuleOptions>({
   meta: {
@@ -99,6 +101,8 @@ export default defineNuxtModule<BeditaModuleOptions>({
       resolver.resolve('./runtime'),
       resolver.resolve('../node_modules/tslib'), // transpile tslib used by @atlasconsulting/bedita-sdk
     );
+
+    addVitePlugin(serverSdkGuard(resolver.resolve('./runtime/server/sdk')), { prepend: true });
 
     // default endpoints
     const endpoints: EndpointConf[] = options?.endpoints || ['auth', 'signup'];
@@ -264,9 +268,11 @@ export default defineNuxtModule<BeditaModuleOptions>({
       filename: 'types/nuxt-bedita.d.ts',
       getContents: () => [
         `declare module '@atlasconsulting/nuxt-bedita' {`,
+        // TypeScript skips absolute paths inside `declare module` unless `import()` loads them
         `  import('${resolver.resolve('./runtime/types')}')`,
+        `  import('${resolver.resolve('./runtime/sdk')}')`,
         `  export type { BeditaModuleOptions, UserAuth, UserDataStore, ApiResponseBodyResource, ApiResponseBodyList, SignupBeditaBody, FetchAuthUserOptions } from '${resolver.resolve('./runtime/types')}'`,
-        `  export * from '@atlasconsulting/bedita-sdk'`,
+        `  export type * from '${resolver.resolve('./runtime/sdk')}'`,
         `  export {}`,
         `}`,
       ].join('\n'),
