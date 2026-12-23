@@ -14,7 +14,7 @@ Nuxt module for [BEdita API](https://github.com/bedita/bedita).
 ## Features
 
 <!-- Highlight some of the features your module provide here -->
-- Nuxt 3 and Nuxt 4 ready
+- Nuxt 4 ready
 - Easy integration with [BEdita API](https://github.com/bedita/bedita)
 - expose API for login, logout, signup
 - Auto import composables `useBeditaAuth`, `useBeditaSignup`, `useBeditaRecaptcha` (only [v3](https://developers.google.com/recaptcha/docs/v3) version is supported)
@@ -55,11 +55,11 @@ export default defineNuxtConfig({
     endpoints: ['auth', 'signup'], // API endpoints added to app
     proxyEndpoints: [], // endpoints proxied to BEdita API as is (by default all GET requests are proxied)
     recaptcha: {
-      enabled: true, // default true
+      enabled: true, // default false
       siteKey: '<recaptcha-site-key>', // required if recaptcha is enabled
       secretKey: '<recaptcha-secret-key>', // required if recaptcha is enabled
       hideBadge: false, // default false, hide Recaptcha badge (https://developers.google.com/recaptcha/docs/faq#id-like-to-hide-the-recaptcha-badge.-what-is-allowed)
-      useRecaptchaNet: true, // default true, allow to use the domain `recaptcha.net` instead of `google.com`
+      useRecaptchaNet: true, // default false, allow to use the domain `recaptcha.net` instead of `google.com`
     },
     replaceTranslations: true, // replace main objects languages using `lang` query string
     resetPasswordPath: '/reset-password', // route path to page used for password reset. Sent via email to user in the forgotten password flow.
